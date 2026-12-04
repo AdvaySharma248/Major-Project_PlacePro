@@ -1,0 +1,32 @@
+{
+  "name": "placepro-postgres-backend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "nodemon scripts/start-all.js",
+    "build": "node --check src/gateway/server.js && node -e \"require('./src/gateway/app'); require('./src/services/assessments/app'); require('./src/services/auth/app'); require('./src/services/companies/app'); require('./src/services/dashboard/app'); require('./src/services/students/app');\"",
+    "start": "node scripts/start-all.js",
+    "db:init": "node sql/run-sql.js",
+    "db:seed-evaluation": "node scripts/seed-evaluation.js",
+    "db:recover-batches": "node scripts/recover-batch-relationships.js",
+    "start:gateway": "node src/gateway/server.js",
+    "start:auth": "node src/services/auth/server.js",
+    "start:dashboard": "node src/services/dashboard/server.js",
+    "start:students": "node src/services/students/server.js",
+    "start:assessments": "node src/services/assessments/server.js",
+    "start:companies": "node src/services/companies/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^18.0.10",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "nodemon": "^3.1.14",
+    "pg": "^8.12.0",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  }
+}
